@@ -192,11 +192,11 @@ clearly what the MCP specification *requires* and what is house *preference*.
 This block is shared, word for word, by every VibeForge repository. It applies to any work that reads or writes OBTO `pltf_properties`, including a repo that only talks to an OBTO app. Change it everywhere or nowhere.
 
 - **A key must match `^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$`**, for example `promptforge.allowed_origins` or `anvil.fetch.documented_hosts`. `obto_set_property` refuses anything else, and code reads a property by its exact name.
-- **A camelCase key in code is broken.** Such a key (`x.allowedOrigins`) can only be set by hand in the IDE. Under such a key, a credential can never be sealed either, because `secret: true` exists only on `obto_set_property`. This has bitten twice. Anvil renamed 11 such keys on 2026-10-07, and PromptForge renamed 11 on 2026-12-04, including the credential `promptforge.ai.api_key`. None had ever been set live: nobody could set them.
+- **A camelCase key in code is broken.** Nothing can set such a key (`x.allowedOrigins`): `obto_set_property` refuses it, and the IDE does not save properties at all (next bullets). A credential under such a key could never be sealed either, because `secret: true` exists only on `obto_set_property`. This has bitten twice. Anvil renamed 11 such keys on 2026-10-07, and PromptForge renamed 11 on 2026-12-04, including the credential `promptforge.ai.api_key`. None had ever been set live: nobody could set them.
 - **To fix one, rename it with no fallback.** First confirm the old key is unset with `obto_get_property`, then rename it in code, tests and docs together.
   - Do not read a credential key to check it. `obto_get_property` prints a plaintext value verbatim; it hides only a sealed one.
   - `pltf_properties` cannot be listed from a non-operator connection, so check key by key.
-- **A property that already exists cannot be created again from the IDE.** Observed 2026-12-04: the IDE's create form spun and saved nothing for a name `obto_set_property` had already written. Edit the existing row instead.
+- **Set properties only with `obto_set_property`; the IDE does not save them.** Observed 2026-12-04: the IDE's property form spun and stored nothing, with no error, for a new name and for one `obto_set_property` had already written. A value typed there is not stored, so never treat the IDE as a way to set or fix a property.
 - **Never store a boolean `false`.** `ob.getProperty` returns the literal `false` on a miss, so a stored `false` reads as unset. Store `"true"` or `"false"` as a string and compare with `=== "true"`.
 - **Guards:**
   - Anvil: `tests/property-names.test.js`.
