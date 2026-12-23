@@ -24,11 +24,10 @@ pull request history for the numbers).
 | [`coroner`](Skills/coroner/) | 1.2.0 | The VibeForge Systems AI Code Coroner: adversarial architecture review as a read-only subagent. Severity-ranked findings in a fixed evidence block (now with a Steelman line), pre-mortem exhibits, a System-of-Record map, a strangler refactor plan and the Reprieve. It diagnoses and never edits, even when asked to fix as it goes. | Root gate (`plugin-json`); 5 behaviour evals, 16 trigger queries |
 | [`repo-publication-readiness`](Skills/repo-publication-readiness/) | 1.1.1 | Take a private GitHub repository public without leaking: a nine-phase procedure with a gate per phase, scripts for inventory, two-scanner secret scanning over every ref including `refs/pull/*`, a leak sweep with a private deny list shared with vibeforge-gate, a rewrite verifier and a settings checker. Protect first, push second, and the push stays with a person. | 46-case `selftest.sh` (41 without scanners); root gate; 7 behaviour evals, 22 trigger queries |
 
-Two more skills are packaged here as build outputs; their source lives elsewhere:
+One more skill is packaged here as a build output; its source lives elsewhere:
 
 | Skill | What it does |
 |---|---|
-| [`recall-operations`](Skills/) (`.skill` and `.zip`, byte-identical) | Routes an agent to the right shipped resource when working with Recall, VibeForge's structured memory layer for AI-assisted project work on OBTO. |
 | [`ballast-operations`](Skills/ballast-operations/) | Routes an agent to the right shipped resource when working with Ballast, VibeForge's MCP-native execution layer for spec-driven development on OBTO. |
 
 [`Skills/eval-harness/`](Skills/eval-harness/) builds the throwaway fixture

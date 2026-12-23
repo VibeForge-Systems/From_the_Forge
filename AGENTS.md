@@ -161,14 +161,12 @@ command in `commands/coroner-review.md`.
 - A baseline run on the same machine can find the skills under `Skills/`; say
   so when reporting a comparison, or run baselines from a checkout without them.
 
-### Packaged skills (`Skills/*.zip`, `Skills/*.skill`, `Skills/ballast-operations/*.zip`)
+### Packaged skills (`Skills/ballast-operations/*.zip`)
 
 These are archives built elsewhere; their source is not in this repository.
 
 - Replace them whole when a new build arrives. Never edit or re-zip their
   contents by hand.
-- `recall-operations.skill` and `recall-operations.zip` are byte-identical
-  copies of the same archive. Update both together, or neither.
 
 ### `windows-env-bundle/`
 
